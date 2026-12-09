@@ -20,6 +20,12 @@
 mono_crash.*
 
 # Build results
+[Bb]in/
+[Oo]bj/
+*.db
+*.db*
+*.sqlite
+*.sqlite-*
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/

@@ -1,0 +1,57 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: library-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - library-net
+
+  library-api:
+    build:
+      context: ./src/LibraryApi
+      dockerfile: Dockerfile
+    container_name: library-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/library.db
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__QueueName=book_reservations
+      - ASPNETCORE_URLS=http://+:5000
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - library-net
+
+  reservation-worker:
+    build:
+      context: ./src/ReservationWorker
+      dockerfile: Dockerfile
+    container_name: reservation-worker
+    environment:
+      - CONNECTION_STRING=Data Source=/app/data/library.db
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_QUEUE=book_reservations
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - library-net
+
+networks:
+  library-net:
+    driver: bridge
