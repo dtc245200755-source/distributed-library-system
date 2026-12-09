@@ -21,7 +21,7 @@
 
         body {
             margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans", Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             color: var(--text-main);
             background-color: var(--bg-parchment);
             background-image:
@@ -75,7 +75,7 @@
 
         .brand h1 {
             margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans", Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             font-size: 23px;
             font-weight: 700;
             letter-spacing: 0.4px;
@@ -138,7 +138,7 @@
 
         .card-title {
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             font-size: 19px;
             font-weight: 700;
             color: var(--lib-green);
@@ -216,7 +216,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-family: "Segoe UI", system-ui, "Noto Sans", Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             font-weight: 700;
             font-size: 15px;
             box-shadow: 2px 3px 6px rgba(0,0,0,0.18);
@@ -270,6 +270,23 @@
         }
 
         .error { color: #b42318; }
+
+        @media (max-width: 720px) {
+            .library-header { padding: 18px 16px; }
+            .header-inner { align-items: stretch; }
+            .brand h1 { font-size: 19px; }
+            .reader-bar { width: 100%; }
+            .reader-bar select { min-width: 0; flex: 1; }
+            .container { margin: 16px auto; padding: 0 12px 28px; }
+            .card { padding: 16px; }
+            .card-header { align-items: flex-start; }
+            .toolbar { width: 100%; }
+            .toolbar input { width: 100% !important; }
+            .toolbar button { flex: 1; }
+            .books-grid { grid-template-columns: minmax(0, 1fr); }
+            .table-scroll { overflow-x: auto; }
+            table { min-width: 760px; }
+        }
     </style>
 </head>
 <body>
@@ -334,19 +351,21 @@
             </div>
         </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Mã phiếu</th>
-                    <th>Tên sách</th>
-                    <th>Thời gian gửi</th>
-                    <th>Trạng thái</th>
-                    <th>Thông báo từ hệ thống</th>
-                    <th>Thao tác</th>
-                </tr>
-            </thead>
-            <tbody id="resTableBody"></tbody>
-        </table>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã phiếu</th>
+                        <th>Tên sách</th>
+                        <th>Thời gian gửi</th>
+                        <th>Trạng thái</th>
+                        <th>Thông báo từ hệ thống</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="resTableBody"></tbody>
+            </table>
+        </div>
     </section>
 
     <p class="footer-note">Đề tài 20 — Phát triển ứng dụng phân tán • Giao diện cập nhật trạng thái tự động từ Worker</p>
@@ -519,7 +538,7 @@
                     <tr>
                         <td><b>#${r.id}</b></td>
                         <td><b>${esc(r.bookTitle)}</b> <span style="color:#6e655c">(ID: ${r.bookId})</span></td>
-                        <td>${new Date(r.createdAt).toLocaleString()}</td>
+                        <td>${new Date(r.createdAt).toLocaleString('vi-VN')}</td>
                         <td><span class="badge ${esc(r.status)}">${esc(r.status)}</span></td>
                         <td>${esc(r.message)}</td>
                         <td>${actions}</td>
