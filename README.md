@@ -58,7 +58,7 @@ Có thể thêm `fullName` và `email` khi gửi mã bạn đọc chưa tồn t�
 Cần cài Docker Desktop và bật Docker Engine. Tại thư mục gốc:
 
 ```powershell
-docker compose up --build
+docker compose up -d --build
 ```
 
 - Web và API: http://localhost:5000
@@ -71,6 +71,31 @@ docker compose down
 ```
 
 Dữ liệu SQLite được giữ trong `data/` sau khi dừng container.
+
+## Kiểm thử chịu lỗi khi Worker tạm dừng
+
+Kịch bản này xác nhận API vẫn ghi phiếu `Pending` vào SQLite và outbox khi Worker dừng; sau khi Worker khởi động lại, message trong RabbitMQ được xử lý thành `Reserved` hoặc `Rejected`.
+
+```powershell
+docker compose stop reservation-worker
+
+$body = @{ userId = "SV01"; bookId = 1 } | ConvertTo-Json
+$created = Invoke-RestMethod -Method Post `
+  -Uri "http://localhost:5000/reservations" `
+  -ContentType "application/json" -Body $body
+$id = $created.id
+Invoke-RestMethod -Uri "http://localhost:5000/reservations/$id"
+
+docker compose start reservation-worker
+for ($i = 0; $i -lt 30; $i++) {
+  $reservation = Invoke-RestMethod -Uri "http://localhost:5000/reservations/$id"
+  if ($reservation.status -ne "Pending") { break }
+  Start-Sleep -Seconds 1
+}
+$reservation.status
+```
+
+Kết quả cuối là `Reserved` nếu còn bản sách hoặc `Rejected` nếu sách đã hết. Có thể kiểm thử nhánh từ chối bằng `bookId = 3` (đầu sách mẫu đã hết bản).
 
 ## Build và chạy cục bộ
 
@@ -100,9 +125,3 @@ Nếu cần trình bày tiến độ theo các giai đoạn, hãy tạo commit r
 4. `feat(worker): process reservations with acknowledgements and idempotency`
 5. `feat(web): add offline Vietnamese library interface`
 6. `docs(docker): add Compose deployment and project guide`
-
-Kiểm thử tích hợp:
-
-```powershell
-docker compose up --build
-```
