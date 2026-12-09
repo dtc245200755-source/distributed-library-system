@@ -10,9 +10,10 @@ public sealed class ReservationOutboxPublisher(
     ILogger<ReservationOutboxPublisher> logger) : BackgroundService
 {
     private readonly string _host = configuration["RabbitMQ:Host"]
-        ?? throw new InvalidOperationException("RabbitMQ:Host is not configured.");
+        ?? "localhost";
     private readonly string _queue = configuration["RabbitMQ:QueueName"]
-        ?? throw new InvalidOperationException("RabbitMQ:QueueName is not configured.");
+        ?? "book_reservations";
+    private readonly int _port = configuration.GetValue<int?>("RabbitMQ:Port") ?? 5672;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -28,11 +29,11 @@ public sealed class ReservationOutboxPublisher(
 
                 if (message is null)
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(1), stoppingToken);
+                    await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
                     continue;
                 }
 
-                var factory = new ConnectionFactory { HostName = _host };
+                var factory = new ConnectionFactory { HostName = _host, Port = _port };
                 using var connection = factory.CreateConnection();
                 using var channel = connection.CreateModel();
                 channel.QueueDeclare(_queue, durable: true, exclusive: false, autoDelete: false);
@@ -57,8 +58,9 @@ public sealed class ReservationOutboxPublisher(
             }
             catch (Exception ex)
             {
-                logger.LogWarning(ex, "Chưa gửi được outbox tới RabbitMQ {Host}; sẽ thử lại sau 5 giây", _host);
-                await Task.Delay(TimeSpan.FromSeconds(5), stoppingToken);
+                logger.LogWarning(ex, "Chưa gửi được outbox tới RabbitMQ {Host}:{Port}; sẽ thử lại sau 10 giây",
+                    _host, _port);
+                await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
             }
         }
     }

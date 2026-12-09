@@ -88,7 +88,7 @@ dotnet run --project .\src\ReservationWorker\ReservationWorker.csproj
 docker compose up rabbitmq
 ```
 
-Các thiết lập mặc định nằm trong `appsettings.json` của từng ứng dụng và có thể ghi đè bằng biến môi trường. Compose đặt host RabbitMQ là service `rabbitmq`, DB là `/app/data/library.db`, và cổng API là `5000`.
+API nhận cấu hình qua biến môi trường `ConnectionStrings__DefaultConnection`, `RabbitMQ__Host`, `RabbitMQ__Port` và `RabbitMQ__QueueName`; nếu không đặt, API mặc định dùng `data/library.db` và RabbitMQ tại `localhost:5672` với queue `book_reservations`. Worker nhận `CONNECTION_STRING`, `RABBITMQ_HOST`, `RABBITMQ_PORT` và `RABBITMQ_QUEUE` (hoặc dùng giá trị dự phòng trong `src/ReservationWorker/appsettings.json`). Compose đặt host RabbitMQ là service `rabbitmq`, DB là `/app/data/library.db`, và cổng API là `5000`.
 
 ## Lịch sử Git gợi ý cho bài tập
 

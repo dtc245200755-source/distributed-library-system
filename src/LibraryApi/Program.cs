@@ -9,7 +9,7 @@ using RabbitMQ.Client;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
+    ?? "Data Source=../../data/library.db";
 
 builder.Services.AddCors(options =>
 {

@@ -88,15 +88,27 @@ while (true)
             {
                 Console.Error.WriteLine($"[Worker - LỖI XỬ LÝ] {exception}");
                 if (channel.IsOpen)
-                    channel.BasicNack(delivery.DeliveryTag, multiple: false, requeue: true);
+                {
+                    try
+                    {
+                        channel.BasicNack(delivery.DeliveryTag, multiple: false, requeue: true);
+                    }
+                    catch (Exception nackException)
+                    {
+                        Console.Error.WriteLine($"[Worker - LỖI NACK] {nackException}");
+                    }
+                }
                 Thread.Sleep(TimeSpan.FromSeconds(1));
             }
         };
 
         channel.BasicConsume(queue: queueName, autoAck: false, consumer: consumer);
         Console.WriteLine("[Worker] Đã kết nối RabbitMQ, đang chờ yêu cầu đặt mượn.");
-        while (connection.IsOpen)
+        while (connection.IsOpen && channel.IsOpen)
             Thread.Sleep(TimeSpan.FromSeconds(2));
+
+        Console.Error.WriteLine("[Worker - KẾT NỐI ĐÓNG] Thử kết nối lại sau 5 giây...");
+        Thread.Sleep(TimeSpan.FromSeconds(5));
     }
     catch (Exception exception)
     {
