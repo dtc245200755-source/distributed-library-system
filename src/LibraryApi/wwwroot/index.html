@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện Trung tâm — Hệ thống Đặt mượn sách Phân tán</title>
+    <style>
+        :root {
+            --bg-parchment: #f6f1e7;
+            --bg-card: #fffdf8;
+            --lib-green: #1b3b2b;
+            --lib-green-light: #27533d;
+            --lib-wood: #6b4423;
+            --lib-gold: #c69749;
+            --text-main: #2b2520;
+            --text-muted: #6e655c;
+            --border-warm: #e4dccd;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-parchment);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(198, 151, 73, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(27, 59, 43, 0.10) 0%, transparent 45%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(107, 68, 35, 0.025) 0px,
+                    rgba(107, 68, 35, 0.025) 1px,
+                    transparent 1px,
+                    transparent 28px
+                );
+            min-height: 100vh;
+        }
+
+        .library-header {
+            background: linear-gradient(135deg, var(--lib-green) 0%, #13291e 100%);
+            color: #fdfaf3;
+            border-bottom: 4px solid var(--lib-gold);
+            padding: 22px 24px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-crest {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: rgba(198, 151, 73, 0.18);
+            border: 2px solid var(--lib-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #fff8e7;
+        }
+
+        .brand p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #d9cfb8;
+        }
+
+        .reader-bar {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(198, 151, 73, 0.45);
+            padding: 10px 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .reader-bar select, .reader-bar input {
+            background: #fffdf8;
+            color: var(--text-main);
+            border: 1px solid var(--lib-gold);
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 26px auto;
+            padding: 0 20px 40px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-warm);
+            border-top: 3px solid var(--lib-wood);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(43, 37, 32, 0.06);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-warm);
+        }
+
+        .card-title {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--lib-green);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        input, select {
+            padding: 8px 12px;
+            border: 1px solid #cfc4b0;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--lib-green);
+        }
+
+        button {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.1s ease, opacity 0.15s ease;
+            color: white;
+            background: var(--lib-green);
+        }
+
+        button:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-gold { background: #a87628; }
+        .btn-wood { background: var(--lib-wood); }
+        .btn-blue { background: #26547c; }
+        .btn-orange { background: #c05621; }
+        .btn-muted { background: #7c7267; }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 16px;
+        }
+
+        .book-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid var(--border-warm);
+            border-radius: 8px;
+            background: #fcf9f2;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .book-item:hover {
+            box-shadow: 0 5px 14px rgba(107, 68, 35, 0.12);
+        }
+
+        .book-spine {
+            width: 58px;
+            min-width: 58px;
+            height: 82px;
+            border-radius: 4px 6px 6px 4px;
+            background: linear-gradient(160deg, var(--lib-green) 0%, #2b5941 100%);
+            border-left: 5px solid var(--lib-gold);
+            color: #fff6dc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 2px 3px 6px rgba(0,0,0,0.18);
+        }
+
+        .book-spine.empty {
+            background: linear-gradient(160deg, #6d655d 0%, #4d4741 100%);
+            border-left-color: #b5aba0;
+        }
+
+        .book-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .book-title { font-weight: 700; font-size: 15px; color: var(--lib-green); margin-bottom: 4px; }
+        .book-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .stock-ok { color: #1e7e34; font-weight: 700; }
+        .stock-zero { color: #c0392b; font-weight: 700; }
+
+        .detail-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: #f4efe4;
+            border-left: 4px solid var(--lib-gold);
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-warm); text-align: left; }
+        th { background: #efe8d8; color: var(--lib-green); font-weight: 700; }
+        tr:hover td { background: #faf6ec; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px;
+            color: white;
+        }
+        .Pending { background: #d9822b; }
+        .Reserved { background: #218838; }
+        .Rejected { background: #c82333; }
+        .Borrowed { background: #1d6fa5; }
+        .Returned { background: #6c757d; }
+
+        .footer-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="library-header">
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-crest">🏛️</div>
+            <div>
+                <h1>THƯ VIỆN TRUNG TÂM — CỔNG ĐẶT MƯỢN SÁCH</h1>
+                <p>Hệ thống xử lý đặt mượn phân tán (Minimal API • RabbitMQ • Reservation Worker • SQLite)</p>
+            </div>
+        </div>
+
+        <div class="reader-bar">
+            <span>👤 Bạn đọc:</span>
+            <select id="userSelect" onchange="onReaderSelect()"></select>
+            <input type="text" id="userIdInput" value="SV01" style="width: 90px;" placeholder="Mã SV">
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">📖 Danh mục sách &amp; Số bản khả dụng</h2>
+            <div class="toolbar">
+                <input type="text" id="keywordInput" placeholder="Tìm theo tên sách hoặc tác giả..." style="width: 260px;">
+                <button class="btn-wood" onclick="loadBooks()">🔍 Tìm sách</button>
+                <button class="btn-muted" onclick="document.getElementById('keywordInput').value=''; loadBooks();">Tất cả</button>
+            </div>
+        </div>
+
+        <div id="booksGrid" class="books-grid"></div>
+        <div id="bookDetailBox" class="detail-box"></div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">🎫 Tra cứu trạng thái yêu cầu theo Mã phiếu</h2>
+            <div class="toolbar">
+                <input type="number" id="resIdInput" placeholder="Nhập mã phiếu (VD: 1)" style="width: 190px;">
+                <button class="btn-gold" onclick="lookupReservationById()">Kiểm tra phiếu</button>
+            </div>
+        </div>
+        <div id="singleResBox" class="detail-box"></div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">📋 Sách đã đặt &amp; đang mượn của bạn đọc</h2>
+            <div class="toolbar">
+                <select id="statusFilter" onchange="loadUserReservations()">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="Pending">Pending — Đang chờ xử lý</option>
+                    <option value="Reserved">Reserved — Đã giữ sách</option>
+                    <option value="Borrowed">Borrowed — Đang mượn</option>
+                    <option value="Returned">Returned — Đã trả</option>
+                    <option value="Rejected">Rejected — Hết sách / Từ chối</option>
+                </select>
+                <button class="btn-blue" onclick="loadUserReservations()">↻ Làm mới</button>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Tên sách</th>
+                    <th>Thời gian gửi</th>
+                    <th>Trạng thái</th>
+                    <th>Thông báo từ hệ thống</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="resTableBody"></tbody>
+        </table>
+    </section>
+
+    <p class="footer-note">Đề tài 20 — Phát triển ứng dụng phân tán • Giao diện cập nhật trạng thái tự động từ Worker</p>
+</main>
+
+<script>
+    function esc(str) {
+        return String(str ?? '').replace(/[&<>"']/g, s => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+    }
+
+    function onReaderSelect() {
+        document.getElementById('userIdInput').value = document.getElementById('userSelect').value;
+        loadUserReservations();
+    }
+
+    async function loadUsers() {
+        const res = await fetch('/users');
+        const users = await res.json();
+        const sel = document.getElementById('userSelect');
+        sel.innerHTML = users.map(u => `<option value="${esc(u.id)}">${esc(u.id)} — ${esc(u.fullName)}</option>`).join('');
+    }
+
+    async function loadBooks() {
+        const kw = document.getElementById('keywordInput').value.trim();
+        const url = kw ? `/books?keyword=${encodeURIComponent(kw)}` : '/books';
+        const res = await fetch(url);
+        const books = await res.json();
+        const grid = document.getElementById('booksGrid');
+
+        if (books.length === 0) {
+            grid.innerHTML = '<p style="color:#6e655c;">Không tìm thấy đầu sách phù hợp.</p>';
+            return;
+        }
+
+        grid.innerHTML = books.map(b => `
+            <div class="book-item">
+                <div class="book-spine ${b.availableCopies === 0 ? 'empty' : ''}">
+                    <span>#${b.id}</span>
+                </div>
+                <div class="book-info">
+                    <div>
+                        <div class="book-title">${esc(b.title)}</div>
+                        <div class="book-meta">
+                            Tác giả: <b>${esc(b.author)}</b><br>
+                            Khả dụng: <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies} / ${b.totalCopies} bản</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn-muted" onclick="viewBookDetail(${b.id})">Chi tiết</button>
+                        <button class="${b.availableCopies === 0 ? 'btn-muted' : ''}" onclick="reserveBook(${b.id})">
+                            Đặt mượn
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function viewBookDetail(id) {
+        const res = await fetch(`/books/${id}`);
+        const b = await res.json();
+        const box = document.getElementById('bookDetailBox');
+        box.style.display = 'block';
+        box.innerHTML = `
+            <strong>📘 Chi tiết đầu sách #${b.id}:</strong> ${esc(b.title)} &nbsp;|&nbsp;
+            <strong>Tác giả:</strong> ${esc(b.author)} &nbsp;|&nbsp;
+            <strong>Mã ISBN:</strong> ${esc(b.isbn)} &nbsp;|&nbsp;
+            <strong>Tổng số bản:</strong> ${b.totalCopies} &nbsp;|&nbsp;
+            <strong>Số bản khả dụng:</strong>
+            <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies}</span>
+        `;
+    }
+
+    async function lookupReservationById() {
+        const id = document.getElementById('resIdInput').value;
+        const box = document.getElementById('singleResBox');
+        if (!id) return;
+        const res = await fetch(`/reservations/${id}`);
+        box.style.display = 'block';
+        if (!res.ok) {
+            box.innerHTML = `<span style="color:#c82333;">Không tìm thấy phiếu đặt mượn #${esc(id)}</span>`;
+            return;
+        }
+        const r = await res.json();
+        box.innerHTML = `
+            <strong>Phiếu #${r.id}</strong> — Bạn đọc: <b>${esc(r.userId)}</b> — Sách: <b>${esc(r.bookTitle)}</b><br>
+            Trạng thái hiện tại: <span class="badge ${esc(r.status)}">${esc(r.status)}</span> — ${esc(r.message)}
+        `;
+    }
+
+    async function reserveBook(bookId) {
+        const userId = document.getElementById('userIdInput').value.trim() || 'SV01';
+        const res = await fetch('/reservations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: userId, bookId: bookId })
+        });
+        const data = await res.json();
+        document.getElementById('resIdInput').value = data.id;
+        loadUserReservations();
+        setTimeout(() => { loadBooks(); loadUserReservations(); lookupReservationById(); }, 1200);
+    }
+
+    async function updateStatus(id, action) {
+        await fetch(`/reservations/${id}/${action}`, { method: 'PUT' });
+        loadBooks();
+        loadUserReservations();
+    }
+
+    async function loadUserReservations() {
+        const userId = document.getElementById('userIdInput').value.trim() || 'SV01';
+        const status = document.getElementById('statusFilter').value;
+        const url = status
+            ? `/users/${encodeURIComponent(userId)}/reservations?status=${encodeURIComponent(status)}`
+            : `/users/${encodeURIComponent(userId)}/reservations`;
+
+        const res = await fetch(url);
+        const list = await res.json();
+        const tbody = document.getElementById('resTableBody');
+
+        if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6e655c;">Chưa có phiếu đặt mượn nào.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = list.map(r => {
+            let actions = '';
+            if (r.status === 'Reserved') {
+                actions = `<button class="btn-blue" onclick="updateStatus(${r.id}, 'borrow')">Nhận sách</button>
+                           <button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Hủy / Trả</button>`;
+            } else if (r.status === 'Borrowed') {
+                actions = `<button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Trả sách</button>`;
+            }
+
+            return `
+                <tr>
+                    <td><b>#${r.id}</b></td>
+                    <td><b>${esc(r.bookTitle)}</b> <span style="color:#6e655c">(ID: ${r.bookId})</span></td>
+                    <td>${new Date(r.createdAt).toLocaleTimeString()}</td>
+                    <td><span class="badge ${esc(r.status)}">${esc(r.status)}</span></td>
+                    <td>${esc(r.message)}</td>
+                    <td>${actions}</td>
+                </tr>`;
+        }).join('');
+    }
+
+    loadUsers();
+    loadBooks();
+    loadUserReservations();
+    setInterval(() => { loadBooks(); loadUserReservations(); }, 3000);
+</script>
+</body>
+</html>
