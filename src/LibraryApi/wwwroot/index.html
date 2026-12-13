@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thư viện Trung tâm — Hệ thống Đặt mượn sách Phân tán</title>
+    <title>Thư viện Trung tâm — Cổng Đặt mượn sách</title>
     <style>
         :root {
             --bg-parchment: #f6f1e7;
             --bg-card: #fffdf8;
             --lib-green: #1b3b2b;
-            --lib-green-light: #27533d;
             --lib-wood: #6b4423;
             --lib-gold: #c69749;
             --text-main: #2b2520;
@@ -21,7 +20,7 @@
 
         body {
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: var(--text-main);
             background-color: var(--bg-parchment);
             background-image:
@@ -41,7 +40,7 @@
             background: linear-gradient(135deg, var(--lib-green) 0%, #13291e 100%);
             color: #fdfaf3;
             border-bottom: 4px solid var(--lib-gold);
-            padding: 22px 24px;
+            padding: 20px 24px;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
         }
 
@@ -62,21 +61,20 @@
         }
 
         .brand-crest {
-            width: 54px;
-            height: 54px;
+            width: 52px;
+            height: 52px;
             border-radius: 12px;
             background: rgba(198, 151, 73, 0.18);
             border: 2px solid var(--lib-gold);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            font-size: 26px;
         }
 
         .brand h1 {
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 700;
             letter-spacing: 0.4px;
             color: #fff8e7;
@@ -91,7 +89,7 @@
         .reader-bar {
             background: rgba(255, 255, 255, 0.10);
             border: 1px solid rgba(198, 151, 73, 0.45);
-            padding: 10px 14px;
+            padding: 9px 14px;
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -111,7 +109,7 @@
 
         .container {
             max-width: 1120px;
-            margin: 26px auto;
+            margin: 24px auto;
             padding: 0 20px 40px;
         }
 
@@ -120,8 +118,8 @@
             border: 1px solid var(--border-warm);
             border-top: 3px solid var(--lib-wood);
             border-radius: 10px;
-            padding: 22px;
-            margin-bottom: 22px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
             box-shadow: 0 3px 12px rgba(43, 37, 32, 0.06);
         }
 
@@ -138,8 +136,7 @@
 
         .card-title {
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--lib-green);
         }
@@ -167,7 +164,7 @@
 
         button {
             border: none;
-            padding: 8px 14px;
+            padding: 7px 13px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 13px;
@@ -187,7 +184,7 @@
         .books-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 16px;
+            gap: 15px;
         }
 
         .book-item {
@@ -213,10 +210,8 @@
             border-left: 5px solid var(--lib-gold);
             color: #fff6dc;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
             font-weight: 700;
             font-size: 15px;
             box-shadow: 2px 3px 6px rgba(0,0,0,0.18);
@@ -227,9 +222,27 @@
             border-left-color: #b5aba0;
         }
 
-        .book-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .book-title { font-weight: 700; font-size: 15px; color: var(--lib-green); margin-bottom: 4px; }
-        .book-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .book-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .book-title {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--lib-green);
+            margin-bottom: 4px;
+        }
+
+        .book-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
         .stock-ok { color: #1e7e34; font-weight: 700; }
         .stock-zero { color: #c0392b; font-weight: 700; }
 
@@ -243,10 +256,17 @@
             display: none;
         }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-warm); text-align: left; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-warm); text-align: left; vertical-align: middle; }
         th { background: #efe8d8; color: var(--lib-green); font-weight: 700; }
         tr:hover td { background: #faf6ec; }
+
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: flex-start;
+        }
 
         .badge {
             display: inline-block;
@@ -261,32 +281,6 @@
         .Rejected { background: #c82333; }
         .Borrowed { background: #1d6fa5; }
         .Returned { background: #6c757d; }
-
-        .footer-note {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 12px;
-            margin-top: 10px;
-        }
-
-        .error { color: #b42318; }
-
-        @media (max-width: 720px) {
-            .library-header { padding: 18px 16px; }
-            .header-inner { align-items: stretch; }
-            .brand h1 { font-size: 19px; }
-            .reader-bar { width: 100%; }
-            .reader-bar select { min-width: 0; flex: 1; }
-            .container { margin: 16px auto; padding: 0 12px 28px; }
-            .card { padding: 16px; }
-            .card-header { align-items: flex-start; }
-            .toolbar { width: 100%; }
-            .toolbar input { width: 100% !important; }
-            .toolbar button { flex: 1; }
-            .books-grid { grid-template-columns: minmax(0, 1fr); }
-            .table-scroll { overflow-x: auto; }
-            table { min-width: 760px; }
-        }
     </style>
 </head>
 <body>
@@ -310,11 +304,13 @@
 </header>
 
 <main class="container">
+    <!-- 1. DANH MỤC SÁCH & SỐ BẢN KHẢ DỤNG -->
     <section class="card">
         <div class="card-header">
             <h2 class="card-title">📖 Danh mục sách &amp; Số bản khả dụng</h2>
             <div class="toolbar">
-                <input type="text" id="keywordInput" placeholder="Tìm tên sách, tác giả hoặc ISBN..." style="width: 260px;">
+                <input type="text" id="keywordInput" placeholder="Tìm tên sách, tác giả hoặc ISBN..." style="width: 260px;"
+                       onkeydown="if(event.key==='Enter') loadBooks()">
                 <button class="btn-wood" onclick="loadBooks()">🔍 Tìm sách</button>
                 <button class="btn-muted" onclick="document.getElementById('keywordInput').value=''; loadBooks();">Tất cả</button>
             </div>
@@ -324,17 +320,20 @@
         <div id="bookDetailBox" class="detail-box"></div>
     </section>
 
+    <!-- 2. TRA CỨU TRẠNG THÁI YÊU CẦU THEO MÃ PHIẾU -->
     <section class="card">
-        <div class="card-header">
+        <div class="card-header" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
             <h2 class="card-title">🎫 Tra cứu trạng thái yêu cầu theo Mã phiếu</h2>
             <div class="toolbar">
-                <input type="number" id="resIdInput" placeholder="Nhập mã phiếu (VD: 1)" style="width: 190px;">
+                <input type="number" min="1" id="resIdInput" placeholder="Nhập mã phiếu (VD: 1)" style="width: 190px;"
+                       onkeydown="if(event.key==='Enter') lookupReservationById()">
                 <button class="btn-gold" onclick="lookupReservationById()">Kiểm tra phiếu</button>
             </div>
         </div>
         <div id="singleResBox" class="detail-box"></div>
     </section>
 
+    <!-- 3. SÁCH ĐÃ ĐẶT & ĐANG MƯỢN CỦA BẠN ĐỌC -->
     <section class="card">
         <div class="card-header">
             <h2 class="card-title">📋 Sách đã đặt &amp; đang mượn của bạn đọc</h2>
@@ -351,24 +350,20 @@
             </div>
         </div>
 
-        <div class="table-scroll">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Mã phiếu</th>
-                        <th>Tên sách</th>
-                        <th>Thời gian gửi</th>
-                        <th>Trạng thái</th>
-                        <th>Thông báo từ hệ thống</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody id="resTableBody"></tbody>
-            </table>
-        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Tên sách</th>
+                    <th>Thời gian gửi</th>
+                    <th>Trạng thái</th>
+                    <th>Thông báo từ hệ thống</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="resTableBody"></tbody>
+        </table>
     </section>
-
-    <p class="footer-note">Đề tài 20 — Phát triển ứng dụng phân tán • Giao diện cập nhật trạng thái tự động từ Worker</p>
 </main>
 
 <script>
@@ -378,135 +373,103 @@
         }[s]));
     }
 
-    async function api(path, options) {
-        const response = await fetch(path, options);
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-            throw new Error(data.message || `Yêu cầu thất bại (${response.status}).`);
-        }
-        return data;
-    }
-
     function onReaderSelect() {
         document.getElementById('userIdInput').value = document.getElementById('userSelect').value;
         loadUserReservations();
     }
 
     async function loadUsers() {
-        try {
-            const users = await api('/users');
-            const sel = document.getElementById('userSelect');
-            sel.innerHTML = users.map(u => `<option value="${esc(u.id)}">${esc(u.id)} — ${esc(u.fullName)}</option>`).join('');
-            if (users.length && !document.getElementById('userIdInput').value) {
-                sel.value = users[0].id;
-                document.getElementById('userIdInput').value = users[0].id;
-            }
-        } catch (error) {
-            document.getElementById('resTableBody').innerHTML =
-                `<tr><td colspan="6" class="error">${esc(error.message)}</td></tr>`;
-        }
+        const res = await fetch('/users');
+        const users = await res.json();
+        const sel = document.getElementById('userSelect');
+        sel.innerHTML = users.map(u => `<option value="${esc(u.id)}">${esc(u.id)} — ${esc(u.fullName)}</option>`).join('');
     }
 
     async function loadBooks() {
+        const kw = document.getElementById('keywordInput').value.trim();
+        const url = kw ? `/books?keyword=${encodeURIComponent(kw)}` : '/books';
+        const res = await fetch(url);
+        const books = await res.json();
         const grid = document.getElementById('booksGrid');
-        try {
-            const kw = document.getElementById('keywordInput').value.trim();
-            const url = kw ? `/books?keyword=${encodeURIComponent(kw)}` : '/books';
-            const books = await api(url);
 
-            if (books.length === 0) {
-                grid.innerHTML = '<p style="color:#6e655c;">Không tìm thấy đầu sách phù hợp.</p>';
-                return;
-            }
+        if (books.length === 0) {
+            grid.innerHTML = '<p style="color:#6e655c;">Không tìm thấy đầu sách phù hợp.</p>';
+            return;
+        }
 
-            grid.innerHTML = books.map(b => `
-                <div class="book-item">
-                    <div class="book-spine ${b.availableCopies === 0 ? 'empty' : ''}">
-                        <span>#${b.id}</span>
+        grid.innerHTML = books.map(b => `
+            <div class="book-item">
+                <div class="book-spine ${b.availableCopies === 0 ? 'empty' : ''}">
+                    <span>#${b.id}</span>
+                </div>
+                <div class="book-info">
+                    <div>
+                        <div class="book-title">${esc(b.title)}</div>
+                        <div class="book-meta">
+                            Tác giả: <b>${esc(b.author)}</b><br>
+                            Khả dụng: <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies} / ${b.totalCopies} bản</span>
+                        </div>
                     </div>
-                    <div class="book-info">
-                        <div>
-                            <div class="book-title">${esc(b.title)}</div>
-                            <div class="book-meta">
-                                Tác giả: <b>${esc(b.author)}</b><br>
-                                Khả dụng: <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies} / ${b.totalCopies} bản</span>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="btn-muted" onclick="viewBookDetail(${b.id})">Chi tiết</button>
-                            <button class="${b.availableCopies === 0 ? 'btn-muted' : ''}" onclick="reserveBook(${b.id})">
-                                Đặt mượn
-                            </button>
-                        </div>
+                    <div>
+                        <button class="btn-muted" onclick="viewBookDetail(${b.id})">Chi tiết</button>
+                        <button class="${b.availableCopies === 0 ? 'btn-muted' : ''}" onclick="reserveBook(${b.id})">
+                            Đặt mượn
+                        </button>
                     </div>
                 </div>
-            `).join('');
-        } catch (error) {
-            grid.innerHTML = `<p class="error">${esc(error.message)}</p>`;
-        }
+            </div>
+        `).join('');
     }
 
     async function viewBookDetail(id) {
+        const res = await fetch(`/books/${id}`);
+        const b = await res.json();
         const box = document.getElementById('bookDetailBox');
         box.style.display = 'block';
-        try {
-            const b = await api(`/books/${id}`);
-            box.innerHTML = `
-                <strong>📘 Chi tiết đầu sách #${b.id}:</strong> ${esc(b.title)} &nbsp;|&nbsp;
-                <strong>Tác giả:</strong> ${esc(b.author)} &nbsp;|&nbsp;
-                <strong>Mã ISBN:</strong> ${esc(b.isbn)} &nbsp;|&nbsp;
-                <strong>Tổng số bản:</strong> ${b.totalCopies} &nbsp;|&nbsp;
-                <strong>Số bản khả dụng:</strong>
-                <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies}</span>
-            `;
-        } catch (error) {
-            box.innerHTML = `<span class="error">${esc(error.message)}</span>`;
-        }
+        box.innerHTML = `
+            <strong>📘 Chi tiết đầu sách #${b.id}:</strong> ${esc(b.title)} &nbsp;|&nbsp;
+            <strong>Tác giả:</strong> ${esc(b.author)} &nbsp;|&nbsp;
+            <strong>Mã ISBN:</strong> ${esc(b.isbn)} &nbsp;|&nbsp;
+            <strong>Tổng số bản:</strong> ${b.totalCopies} &nbsp;|&nbsp;
+            <strong>Số bản khả dụng:</strong>
+            <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies}</span>
+        `;
     }
 
     async function lookupReservationById() {
         const id = document.getElementById('resIdInput').value;
         const box = document.getElementById('singleResBox');
-        if (!id) return;
+        if (!id || Number(id) < 1) return;
+        const res = await fetch(`/reservations/${id}`);
         box.style.display = 'block';
-        try {
-            const r = await api(`/reservations/${id}`);
-            box.innerHTML = `
-                <strong>Phiếu #${r.id}</strong> — Bạn đọc: <b>${esc(r.userId)}</b> — Sách: <b>${esc(r.bookTitle)}</b><br>
-                Trạng thái hiện tại: <span class="badge ${esc(r.status)}">${esc(r.status)}</span> — ${esc(r.message)}
-            `;
-        } catch (error) {
-            box.innerHTML = `<span class="error">${esc(error.message)}</span>`;
+        if (!res.ok) {
+            box.innerHTML = `<span style="color:#c82333;">Không tìm thấy phiếu đặt mượn #${esc(id)}</span>`;
+            return;
         }
+        const r = await res.json();
+        box.innerHTML = `
+            <strong>Phiếu #${r.id}</strong> — Bạn đọc: <b>${esc(r.userId)}</b> — Sách: <b>${esc(r.bookTitle)}</b><br>
+            Trạng thái hiện tại: <span class="badge ${esc(r.status)}">${esc(r.status)}</span> — ${esc(r.message)}
+        `;
     }
 
     async function reserveBook(bookId) {
         const userId = document.getElementById('userIdInput').value.trim() || 'SV01';
-        try {
-            const data = await api('/reservations', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: userId, bookId: bookId })
-            });
-            document.getElementById('resIdInput').value = data.id;
-            await loadUserReservations();
-            setTimeout(() => { loadBooks(); loadUserReservations(); lookupReservationById(); }, 1200);
-        } catch (error) {
-            const box = document.getElementById('singleResBox');
-            box.style.display = 'block';
-            box.innerHTML = `<span class="error">${esc(error.message)}</span>`;
-        }
+        const res = await fetch('/reservations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: userId, bookId: bookId })
+        });
+        const data = await res.json();
+        document.getElementById('resIdInput').value = data.id;
+        loadUserReservations();
+        setTimeout(() => { loadBooks(); loadUserReservations(); lookupReservationById(); }, 1200);
     }
 
     async function updateStatus(id, action) {
-        try {
-            await api(`/reservations/${id}/${action}`, { method: 'PUT' });
-            await loadBooks();
-            await loadUserReservations();
-        } catch (error) {
-            const tbody = document.getElementById('resTableBody');
-            tbody.innerHTML = `<tr><td colspan="6" class="error">${esc(error.message)}</td></tr>`;
-        }
+        await fetch(`/reservations/${id}/${action}`, { method: 'PUT' });
+        loadBooks();
+        loadUserReservations();
     }
 
     async function loadUserReservations() {
@@ -516,37 +479,38 @@
             ? `/users/${encodeURIComponent(userId)}/reservations?status=${encodeURIComponent(status)}`
             : `/users/${encodeURIComponent(userId)}/reservations`;
 
+        const res = await fetch(url);
+        const list = await res.json();
         const tbody = document.getElementById('resTableBody');
 
-        try {
-            const list = await api(url);
-            if (list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6e655c;">Chưa có phiếu đặt mượn nào.</td></tr>';
-                return;
+        if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6e655c;">Chưa có phiếu đặt mượn nào.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = list.map(r => {
+            const dt = new Date(r.createdAt);
+            const timeHtml = `${dt.toLocaleTimeString('vi-VN')}<br>${dt.toLocaleDateString('vi-VN')}`;
+            let actions = '';
+            if (r.status === 'Reserved') {
+                actions = `<div class="action-stack">
+                               <button class="btn-blue" onclick="updateStatus(${r.id}, 'borrow')">Nhận sách</button>
+                               <button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Hủy / Trả</button>
+                           </div>`;
+            } else if (r.status === 'Borrowed') {
+                actions = `<button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Trả sách</button>`;
             }
 
-            tbody.innerHTML = list.map(r => {
-                let actions = '';
-                if (r.status === 'Reserved') {
-                    actions = `<button class="btn-blue" onclick="updateStatus(${r.id}, 'borrow')">Nhận sách</button>
-                               <button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Hủy / Trả</button>`;
-                } else if (r.status === 'Borrowed') {
-                    actions = `<button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Trả sách</button>`;
-                }
-
-                return `
-                    <tr>
-                        <td><b>#${r.id}</b></td>
-                        <td><b>${esc(r.bookTitle)}</b> <span style="color:#6e655c">(ID: ${r.bookId})</span></td>
-                        <td>${new Date(r.createdAt).toLocaleString('vi-VN')}</td>
-                        <td><span class="badge ${esc(r.status)}">${esc(r.status)}</span></td>
-                        <td>${esc(r.message)}</td>
-                        <td>${actions}</td>
-                    </tr>`;
-            }).join('');
-        } catch (error) {
-            tbody.innerHTML = `<tr><td colspan="6" class="error">${esc(error.message)}</td></tr>`;
-        }
+            return `
+                <tr>
+                    <td><b>#${r.id}</b></td>
+                    <td><b>${esc(r.bookTitle)}</b><br><span style="color:#6e655c">(ID: ${r.bookId})</span></td>
+                    <td>${timeHtml}</td>
+                    <td><span class="badge ${esc(r.status)}">${esc(r.status)}</span></td>
+                    <td>${esc(r.message)}</td>
+                    <td>${actions}</td>
+                </tr>`;
+        }).join('');
     }
 
     loadUsers();
