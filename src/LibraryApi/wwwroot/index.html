@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thư viện Trung tâm — Cổng Đặt mượn sách</title>
+    <title>🎀 Thư viện Hello Kitty — Cổng Đặt mượn sách</title>
     <style>
         :root {
             --bg-pastel: #fff2f6;
@@ -24,18 +24,33 @@
             color: var(--text-main);
             background-color: var(--bg-pastel);
             background-image:
-                radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
-                radial-gradient(circle at 88% 82%, rgba(244, 143, 177, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(244, 143, 177, 0.22) 0%, transparent 45%),
                 linear-gradient(180deg, #ffeef4 0%, #ffffff 55%, #fff0f5 100%);
             min-height: 100vh;
+            position: relative;
         }
 
+        /* Góc trang trí emote cute mờ nhẹ ở nền */
+        .bg-doodle-left, .bg-doodle-right {
+            position: fixed;
+            font-size: 46px;
+            opacity: 0.16;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+        .bg-doodle-left { bottom: 20px; left: 22px; }
+        .bg-doodle-right { bottom: 20px; right: 22px; }
+
         .library-header {
-            background: linear-gradient(135deg, #f28ab2 0%, #e06392 100%);
+            background: linear-gradient(135deg, #f48fb1 0%, #e06392 100%);
             color: #ffffff;
             border-bottom: 4px solid #ffd6e5;
             padding: 20px 24px;
-            box-shadow: 0 4px 16px rgba(226, 109, 151, 0.22);
+            box-shadow: 0 4px 16px rgba(226, 109, 151, 0.24);
+            position: relative;
+            z-index: 1;
         }
 
         .header-inner {
@@ -55,15 +70,15 @@
         }
 
         .brand-crest {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.24);
-            border: 2px solid rgba(255, 255, 255, 0.75);
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: #fff5f9;
+            border: 2px solid #ffd1e1;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
+            box-shadow: 0 3px 10px rgba(180, 60, 105, 0.20);
         }
 
         .brand h1 {
@@ -81,10 +96,10 @@
         }
 
         .reader-bar {
-            background: rgba(255, 255, 255, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.65);
             padding: 9px 14px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -97,24 +112,26 @@
             color: var(--text-main);
             border: 1px solid #f7c1d4;
             padding: 6px 10px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 13px;
         }
 
         .container {
             max-width: 1120px;
             margin: 24px auto;
-            padding: 0 20px 40px;
+            padding: 0 20px 44px;
+            position: relative;
+            z-index: 1;
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--pink-border);
             border-top: 3px solid var(--pink-primary);
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 20px 22px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 14px rgba(226, 109, 151, 0.08);
+            box-shadow: 0 4px 14px rgba(226, 109, 151, 0.09);
         }
 
         .card-header {
@@ -145,7 +162,7 @@
         input, select {
             padding: 8px 12px;
             border: 1px solid var(--pink-border);
-            border-radius: 8px;
+            border-radius: 10px;
             background: #ffffff;
             font-size: 14px;
             color: var(--text-main);
@@ -159,7 +176,7 @@
         button {
             border: none;
             padding: 7px 14px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 13px;
             font-weight: 600;
@@ -186,29 +203,31 @@
             gap: 14px;
             padding: 14px;
             border: 1px solid var(--pink-border);
-            border-radius: 10px;
+            border-radius: 12px;
             background: #fff9fb;
             transition: box-shadow 0.2s ease, transform 0.15s ease;
         }
 
         .book-item:hover {
-            box-shadow: 0 6px 16px rgba(226, 109, 151, 0.14);
-            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(226, 109, 151, 0.16);
+            transform: translateY(-2px);
         }
 
         .book-spine {
             width: 58px;
             min-width: 58px;
-            height: 82px;
-            border-radius: 5px 8px 8px 5px;
-            background: linear-gradient(160deg, #f38bb0 0%, #d85c8a 100%);
+            height: 84px;
+            border-radius: 6px 10px 10px 6px;
+            background: linear-gradient(160deg, #f594b7 0%, #d85c8a 100%);
             border-left: 5px solid #ffe3ee;
             color: #ffffff;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 2px;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 14px;
             box-shadow: 2px 3px 8px rgba(216, 92, 138, 0.22);
         }
 
@@ -247,7 +266,7 @@
             padding: 14px 16px;
             background: #fff5f8;
             border-left: 4px solid var(--pink-primary);
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 14px;
             display: none;
         }
@@ -281,25 +300,55 @@
         .footer-note {
             text-align: center;
             color: var(--text-muted);
-            font-size: 12px;
-            margin-top: 10px;
+            font-size: 12.5px;
+            margin-top: 12px;
         }
     </style>
 </head>
 <body>
 
+<div class="bg-doodle-left">🐱🎀🌸</div>
+<div class="bg-doodle-right">🌸🎀🐱</div>
+
 <header class="library-header">
     <div class="header-inner">
         <div class="brand">
-            <div class="brand-crest">🌸</div>
+            <!-- Icon chú mèo Hello Kitty dễ thương bằng SVG thuần (chạy offline 100%) -->
+            <div class="brand-crest" title="Hello Kitty Library">
+                <svg width="42" height="38" viewBox="0 0 64 58" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tai mèo -->
+                    <polygon points="10,22 14,5 26,15" fill="#ffffff" stroke="#3d2c33" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="54,22 50,5 38,15" fill="#ffffff" stroke="#3d2c33" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Đầu mèo -->
+                    <ellipse cx="32" cy="34" rx="24" ry="19" fill="#ffffff" stroke="#3d2c33" stroke-width="2.5"/>
+                    <!-- Nơ hồng đặc trưng -->
+                    <ellipse cx="43" cy="14" rx="6" ry="4.5" transform="rotate(20 43 14)" fill="#ff5c93" stroke="#3d2c33" stroke-width="1.8"/>
+                    <ellipse cx="52" cy="18" rx="6" ry="4.5" transform="rotate(20 52 18)" fill="#ff5c93" stroke="#3d2c33" stroke-width="1.8"/>
+                    <circle cx="47.5" cy="16" r="3.2" fill="#ff85b3" stroke="#3d2c33" stroke-width="1.8"/>
+                    <!-- Mắt & Mũi vàng -->
+                    <ellipse cx="22" cy="34" rx="2.2" ry="3" fill="#3d2c33"/>
+                    <ellipse cx="42" cy="34" rx="2.2" ry="3" fill="#3d2c33"/>
+                    <ellipse cx="32" cy="39" rx="3" ry="2" fill="#ffcc33" stroke="#3d2c33" stroke-width="1.3"/>
+                    <!-- Má hồng -->
+                    <ellipse cx="17" cy="39" rx="3.2" ry="1.8" fill="#ffb6ce"/>
+                    <ellipse cx="47" cy="39" rx="3.2" ry="1.8" fill="#ffb6ce"/>
+                    <!-- Râu mèo -->
+                    <line x1="5" y1="31" x2="14" y2="33" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="4" y1="36" x2="14" y2="36" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="5" y1="41" x2="14" y2="39" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="59" y1="31" x2="50" y2="33" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="60" y1="36" x2="50" y2="36" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="59" y1="41" x2="50" y2="39" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
             <div>
-                <h1>THƯ VIỆN TRUNG TÂM — CỔNG ĐẶT MƯỢN SÁCH</h1>
-                <p>Hệ thống xử lý đặt mượn phân tán (Minimal API • RabbitMQ • Reservation Worker • SQLite)</p>
+                <h1>🎀 THƯ VIỆN TRUNG TÂM — CỔNG ĐẶT MƯỢN SÁCH 🐱</h1>
+                <p>✨ Hệ thống xử lý đặt mượn phân tán (Minimal API • RabbitMQ • Reservation Worker • SQLite) 🌸</p>
             </div>
         </div>
 
         <div class="reader-bar">
-            <span>👤 Bạn đọc:</span>
+            <span>🎀 Bạn đọc:</span>
             <select id="userSelect" onchange="onReaderSelect()"></select>
             <input type="text" id="userIdInput" value="SV01" style="width: 90px;" placeholder="Mã SV">
         </div>
@@ -309,12 +358,12 @@
 <main class="container">
     <section class="card">
         <div class="card-header">
-            <h2 class="card-title">📖 Danh mục sách &amp; Số bản khả dụng</h2>
+            <h2 class="card-title">📖 Danh mục sách &amp; Số bản khả dụng 🌸</h2>
             <div class="toolbar">
                 <input type="text" id="keywordInput" placeholder="Tìm tên sách, tác giả hoặc ISBN..." style="width: 260px;"
                        onkeydown="if(event.key==='Enter') loadBooks()">
                 <button class="btn-wood" onclick="loadBooks()">🔍 Tìm sách</button>
-                <button class="btn-muted" onclick="document.getElementById('keywordInput').value=''; loadBooks();">Tất cả</button>
+                <button class="btn-muted" onclick="document.getElementById('keywordInput').value=''; loadBooks();">✨ Tất cả</button>
             </div>
         </div>
 
@@ -324,11 +373,11 @@
 
     <section class="card">
         <div class="card-header" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
-            <h2 class="card-title">🎫 Tra cứu trạng thái yêu cầu theo Mã phiếu</h2>
+            <h2 class="card-title">🎫 Tra cứu trạng thái yêu cầu theo Mã phiếu 🎀</h2>
             <div class="toolbar">
                 <input type="number" min="1" id="resIdInput" placeholder="Nhập mã phiếu (VD: 1)" style="width: 190px;"
                        onkeydown="if(event.key==='Enter') lookupReservationById()">
-                <button class="btn-gold" onclick="lookupReservationById()">Kiểm tra phiếu</button>
+                <button class="btn-gold" onclick="lookupReservationById()">🐱 Kiểm tra phiếu</button>
             </div>
         </div>
         <div id="singleResBox" class="detail-box"></div>
@@ -336,15 +385,15 @@
 
     <section class="card">
         <div class="card-header">
-            <h2 class="card-title">📋 Sách đã đặt &amp; đang mượn của bạn đọc</h2>
+            <h2 class="card-title">📋 Sách đã đặt &amp; đang mượn của bạn đọc 🩷</h2>
             <div class="toolbar">
                 <select id="statusFilter" onchange="loadUserReservations()">
-                    <option value="">Tất cả trạng thái</option>
-                    <option value="Pending">Pending — Đang chờ xử lý</option>
-                    <option value="Reserved">Reserved — Đã giữ sách</option>
-                    <option value="Borrowed">Borrowed — Đang mượn</option>
-                    <option value="Returned">Returned — Đã trả</option>
-                    <option value="Rejected">Rejected — Hết sách / Từ chối</option>
+                    <option value="">✨ Tất cả trạng thái</option>
+                    <option value="Pending">⏳ Pending — Đang chờ xử lý</option>
+                    <option value="Reserved">🎀 Reserved — Đã giữ sách</option>
+                    <option value="Borrowed">📖 Borrowed — Đang mượn</option>
+                    <option value="Returned">🌸 Returned — Đã trả</option>
+                    <option value="Rejected">❌ Rejected — Hết sách / Từ chối</option>
                 </select>
                 <button class="btn-blue" onclick="loadUserReservations()">↻ Làm mới</button>
             </div>
@@ -365,7 +414,7 @@
         </table>
     </section>
 
-    <p class="footer-note">Đề tài 20 — Phát triển ứng dụng phân tán • Giao diện Hồng Pastel &amp; Trắng</p>
+    <p class="footer-note">🐱🎀 Đề tài 20 — Phát triển ứng dụng phân tán • Giao diện Hồng Pastel Hello Kitty 🌸✨</p>
 </main>
 
 <script>
@@ -395,13 +444,14 @@
         const grid = document.getElementById('booksGrid');
 
         if (books.length === 0) {
-            grid.innerHTML = '<p style="color:#7d6871;">Không tìm thấy đầu sách phù hợp.</p>';
+            grid.innerHTML = '<p style="color:#7d6871;">😿 Không tìm thấy đầu sách phù hợp.</p>';
             return;
         }
 
         grid.innerHTML = books.map(b => `
             <div class="book-item">
                 <div class="book-spine ${b.availableCopies === 0 ? 'empty' : ''}">
+                    <span style="font-size:13px;">${b.availableCopies > 0 ? '🎀' : '🐱'}</span>
                     <span>#${b.id}</span>
                 </div>
                 <div class="book-info">
@@ -413,9 +463,9 @@
                         </div>
                     </div>
                     <div>
-                        <button class="btn-muted" onclick="viewBookDetail(${b.id})">Chi tiết</button>
+                        <button class="btn-muted" onclick="viewBookDetail(${b.id})">✨ Chi tiết</button>
                         <button class="${b.availableCopies === 0 ? 'btn-muted' : ''}" onclick="reserveBook(${b.id})">
-                            Đặt mượn
+                            🎀 Đặt mượn
                         </button>
                     </div>
                 </div>
@@ -434,7 +484,7 @@
             <strong>Mã ISBN:</strong> ${esc(b.isbn)} &nbsp;|&nbsp;
             <strong>Tổng số bản:</strong> ${b.totalCopies} &nbsp;|&nbsp;
             <strong>Số bản khả dụng:</strong>
-            <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies}</span>
+            <span class="${b.availableCopies > 0 ? 'stock-ok' : 'stock-zero'}">${b.availableCopies}</span> 🌸
         `;
     }
 
@@ -445,12 +495,12 @@
         const res = await fetch(`/reservations/${id}`);
         box.style.display = 'block';
         if (!res.ok) {
-            box.innerHTML = `<span style="color:#d6304c;">Không tìm thấy phiếu đặt mượn #${esc(id)}</span>`;
+            box.innerHTML = `<span style="color:#d6304c;">😿 Không tìm thấy phiếu đặt mượn #${esc(id)}</span>`;
             return;
         }
         const r = await res.json();
         box.innerHTML = `
-            <strong>Phiếu #${r.id}</strong> — Bạn đọc: <b>${esc(r.userId)}</b> — Sách: <b>${esc(r.bookTitle)}</b><br>
+            <strong>🎀 Phiếu #${r.id}</strong> — Bạn đọc: <b>${esc(r.userId)}</b> — Sách: <b>${esc(r.bookTitle)}</b><br>
             Trạng thái hiện tại: <span class="badge ${esc(r.status)}">${esc(r.status)}</span> — ${esc(r.message)}
         `;
     }
@@ -486,7 +536,7 @@
         const tbody = document.getElementById('resTableBody');
 
         if (list.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#7d6871;">Chưa có phiếu đặt mượn nào.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#7d6871;">🐱 Chưa có phiếu đặt mượn nào.</td></tr>';
             return;
         }
 
@@ -496,11 +546,11 @@
             let actions = '';
             if (r.status === 'Reserved') {
                 actions = `<div class="action-stack">
-                               <button class="btn-blue" onclick="updateStatus(${r.id}, 'borrow')">Nhận sách</button>
-                               <button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Hủy / Trả</button>
+                               <button class="btn-blue" onclick="updateStatus(${r.id}, 'borrow')">🎀 Nhận sách</button>
+                               <button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">🌸 Hủy / Trả</button>
                            </div>`;
             } else if (r.status === 'Borrowed') {
-                actions = `<button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">Trả sách</button>`;
+                actions = `<button class="btn-orange" onclick="updateStatus(${r.id}, 'return')">🌸 Trả sách</button>`;
             }
 
             return `
