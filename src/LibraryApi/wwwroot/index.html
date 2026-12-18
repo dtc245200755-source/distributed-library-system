@@ -6,14 +6,14 @@
     <title>Thư viện Trung tâm — Cổng Đặt mượn sách</title>
     <style>
         :root {
-            --bg-parchment: #f6f1e7;
-            --bg-card: #fffdf8;
-            --lib-green: #1b3b2b;
-            --lib-wood: #6b4423;
-            --lib-gold: #c69749;
-            --text-main: #2b2520;
-            --text-muted: #6e655c;
-            --border-warm: #e4dccd;
+            --bg-pastel: #fff2f6;
+            --bg-card: #ffffff;
+            --pink-primary: #e26d97;
+            --pink-deep: #c94e7b;
+            --pink-soft: #fde4ed;
+            --pink-border: #f7d0de;
+            --text-main: #3d2c33;
+            --text-muted: #7d6871;
         }
 
         * { box-sizing: border-box; }
@@ -22,26 +22,20 @@
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: var(--text-main);
-            background-color: var(--bg-parchment);
+            background-color: var(--bg-pastel);
             background-image:
-                radial-gradient(circle at 12% 18%, rgba(198, 151, 73, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 88% 82%, rgba(27, 59, 43, 0.10) 0%, transparent 45%),
-                repeating-linear-gradient(
-                    0deg,
-                    rgba(107, 68, 35, 0.025) 0px,
-                    rgba(107, 68, 35, 0.025) 1px,
-                    transparent 1px,
-                    transparent 28px
-                );
+                radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(244, 143, 177, 0.18) 0%, transparent 45%),
+                linear-gradient(180deg, #ffeef4 0%, #ffffff 55%, #fff0f5 100%);
             min-height: 100vh;
         }
 
         .library-header {
-            background: linear-gradient(135deg, var(--lib-green) 0%, #13291e 100%);
-            color: #fdfaf3;
-            border-bottom: 4px solid var(--lib-gold);
+            background: linear-gradient(135deg, #f28ab2 0%, #e06392 100%);
+            color: #ffffff;
+            border-bottom: 4px solid #ffd6e5;
             padding: 20px 24px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 16px rgba(226, 109, 151, 0.22);
         }
 
         .header-inner {
@@ -63,9 +57,9 @@
         .brand-crest {
             width: 52px;
             height: 52px;
-            border-radius: 12px;
-            background: rgba(198, 151, 73, 0.18);
-            border: 2px solid var(--lib-gold);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.24);
+            border: 2px solid rgba(255, 255, 255, 0.75);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -77,20 +71,20 @@
             font-size: 22px;
             font-weight: 700;
             letter-spacing: 0.4px;
-            color: #fff8e7;
+            color: #ffffff;
         }
 
         .brand p {
             margin: 4px 0 0;
             font-size: 13px;
-            color: #d9cfb8;
+            color: #fff0f5;
         }
 
         .reader-bar {
-            background: rgba(255, 255, 255, 0.10);
-            border: 1px solid rgba(198, 151, 73, 0.45);
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.55);
             padding: 9px 14px;
-            border-radius: 8px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -99,11 +93,11 @@
         }
 
         .reader-bar select, .reader-bar input {
-            background: #fffdf8;
+            background: #ffffff;
             color: var(--text-main);
-            border: 1px solid var(--lib-gold);
+            border: 1px solid #f7c1d4;
             padding: 6px 10px;
-            border-radius: 5px;
+            border-radius: 6px;
             font-size: 13px;
         }
 
@@ -115,12 +109,12 @@
 
         .card {
             background: var(--bg-card);
-            border: 1px solid var(--border-warm);
-            border-top: 3px solid var(--lib-wood);
-            border-radius: 10px;
+            border: 1px solid var(--pink-border);
+            border-top: 3px solid var(--pink-primary);
+            border-radius: 12px;
             padding: 20px 22px;
             margin-bottom: 20px;
-            box-shadow: 0 3px 12px rgba(43, 37, 32, 0.06);
+            box-shadow: 0 4px 14px rgba(226, 109, 151, 0.08);
         }
 
         .card-header {
@@ -131,14 +125,14 @@
             gap: 12px;
             margin-bottom: 16px;
             padding-bottom: 12px;
-            border-bottom: 1px dashed var(--border-warm);
+            border-bottom: 1px dashed var(--pink-border);
         }
 
         .card-title {
             margin: 0;
             font-size: 18px;
             font-weight: 700;
-            color: var(--lib-green);
+            color: var(--pink-deep);
         }
 
         .toolbar {
@@ -150,8 +144,8 @@
 
         input, select {
             padding: 8px 12px;
-            border: 1px solid #cfc4b0;
-            border-radius: 6px;
+            border: 1px solid var(--pink-border);
+            border-radius: 8px;
             background: #ffffff;
             font-size: 14px;
             color: var(--text-main);
@@ -159,27 +153,27 @@
 
         input:focus, select:focus {
             outline: none;
-            border-color: var(--lib-green);
+            border-color: var(--pink-primary);
         }
 
         button {
             border: none;
-            padding: 7px 13px;
-            border-radius: 6px;
+            padding: 7px 14px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 13px;
             font-weight: 600;
             transition: transform 0.1s ease, opacity 0.15s ease;
             color: white;
-            background: var(--lib-green);
+            background: var(--pink-primary);
         }
 
         button:hover { opacity: 0.92; transform: translateY(-1px); }
-        .btn-gold { background: #a87628; }
-        .btn-wood { background: var(--lib-wood); }
-        .btn-blue { background: #26547c; }
-        .btn-orange { background: #c05621; }
-        .btn-muted { background: #7c7267; }
+        .btn-gold { background: #e87aa4; }
+        .btn-wood { background: var(--pink-deep); }
+        .btn-blue { background: #9b6b9e; }
+        .btn-orange { background: #e06377; }
+        .btn-muted { background: #a8959e; }
 
         .books-grid {
             display: grid;
@@ -191,35 +185,37 @@
             display: flex;
             gap: 14px;
             padding: 14px;
-            border: 1px solid var(--border-warm);
-            border-radius: 8px;
-            background: #fcf9f2;
-            transition: box-shadow 0.2s ease;
+            border: 1px solid var(--pink-border);
+            border-radius: 10px;
+            background: #fff9fb;
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
         }
 
         .book-item:hover {
-            box-shadow: 0 5px 14px rgba(107, 68, 35, 0.12);
+            box-shadow: 0 6px 16px rgba(226, 109, 151, 0.14);
+            transform: translateY(-1px);
         }
 
         .book-spine {
             width: 58px;
             min-width: 58px;
             height: 82px;
-            border-radius: 4px 6px 6px 4px;
-            background: linear-gradient(160deg, var(--lib-green) 0%, #2b5941 100%);
-            border-left: 5px solid var(--lib-gold);
-            color: #fff6dc;
+            border-radius: 5px 8px 8px 5px;
+            background: linear-gradient(160deg, #f38bb0 0%, #d85c8a 100%);
+            border-left: 5px solid #ffe3ee;
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 15px;
-            box-shadow: 2px 3px 6px rgba(0,0,0,0.18);
+            box-shadow: 2px 3px 8px rgba(216, 92, 138, 0.22);
         }
 
         .book-spine.empty {
-            background: linear-gradient(160deg, #6d655d 0%, #4d4741 100%);
-            border-left-color: #b5aba0;
+            background: linear-gradient(160deg, #bfb0b7 0%, #9b8b93 100%);
+            border-left-color: #ece4e8;
+            box-shadow: none;
         }
 
         .book-info {
@@ -232,7 +228,7 @@
         .book-title {
             font-weight: 700;
             font-size: 14.5px;
-            color: var(--lib-green);
+            color: #8f2d56;
             margin-bottom: 4px;
         }
 
@@ -243,23 +239,23 @@
             line-height: 1.4;
         }
 
-        .stock-ok { color: #1e7e34; font-weight: 700; }
-        .stock-zero { color: #c0392b; font-weight: 700; }
+        .stock-ok { color: #1f8a5b; font-weight: 700; }
+        .stock-zero { color: #d6304c; font-weight: 700; }
 
         .detail-box {
             margin-top: 14px;
             padding: 14px 16px;
-            background: #f4efe4;
-            border-left: 4px solid var(--lib-gold);
-            border-radius: 6px;
+            background: #fff5f8;
+            border-left: 4px solid var(--pink-primary);
+            border-radius: 8px;
             font-size: 14px;
             display: none;
         }
 
         table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
-        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-warm); text-align: left; vertical-align: middle; }
-        th { background: #efe8d8; color: var(--lib-green); font-weight: 700; }
-        tr:hover td { background: #faf6ec; }
+        th, td { padding: 11px 12px; border-bottom: 1px solid var(--pink-border); text-align: left; vertical-align: middle; }
+        th { background: var(--pink-soft); color: #8f2d56; font-weight: 700; }
+        tr:hover td { background: #fff9fb; }
 
         .action-stack {
             display: flex;
@@ -276,11 +272,18 @@
             font-size: 12px;
             color: white;
         }
-        .Pending { background: #d9822b; }
-        .Reserved { background: #218838; }
-        .Rejected { background: #c82333; }
-        .Borrowed { background: #1d6fa5; }
-        .Returned { background: #6c757d; }
+        .Pending { background: #f0932b; }
+        .Reserved { background: #27ae60; }
+        .Rejected { background: #eb4d4b; }
+        .Borrowed { background: #4a89dc; }
+        .Returned { background: #958790; }
+
+        .footer-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body>
@@ -288,7 +291,7 @@
 <header class="library-header">
     <div class="header-inner">
         <div class="brand">
-            <div class="brand-crest">🏛️</div>
+            <div class="brand-crest">🌸</div>
             <div>
                 <h1>THƯ VIỆN TRUNG TÂM — CỔNG ĐẶT MƯỢN SÁCH</h1>
                 <p>Hệ thống xử lý đặt mượn phân tán (Minimal API • RabbitMQ • Reservation Worker • SQLite)</p>
@@ -304,7 +307,6 @@
 </header>
 
 <main class="container">
-    <!-- 1. DANH MỤC SÁCH & SỐ BẢN KHẢ DỤNG -->
     <section class="card">
         <div class="card-header">
             <h2 class="card-title">📖 Danh mục sách &amp; Số bản khả dụng</h2>
@@ -320,7 +322,6 @@
         <div id="bookDetailBox" class="detail-box"></div>
     </section>
 
-    <!-- 2. TRA CỨU TRẠNG THÁI YÊU CẦU THEO MÃ PHIẾU -->
     <section class="card">
         <div class="card-header" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
             <h2 class="card-title">🎫 Tra cứu trạng thái yêu cầu theo Mã phiếu</h2>
@@ -333,7 +334,6 @@
         <div id="singleResBox" class="detail-box"></div>
     </section>
 
-    <!-- 3. SÁCH ĐÃ ĐẶT & ĐANG MƯỢN CỦA BẠN ĐỌC -->
     <section class="card">
         <div class="card-header">
             <h2 class="card-title">📋 Sách đã đặt &amp; đang mượn của bạn đọc</h2>
@@ -364,6 +364,8 @@
             <tbody id="resTableBody"></tbody>
         </table>
     </section>
+
+    <p class="footer-note">Đề tài 20 — Phát triển ứng dụng phân tán • Giao diện Hồng Pastel &amp; Trắng</p>
 </main>
 
 <script>
@@ -393,7 +395,7 @@
         const grid = document.getElementById('booksGrid');
 
         if (books.length === 0) {
-            grid.innerHTML = '<p style="color:#6e655c;">Không tìm thấy đầu sách phù hợp.</p>';
+            grid.innerHTML = '<p style="color:#7d6871;">Không tìm thấy đầu sách phù hợp.</p>';
             return;
         }
 
@@ -443,7 +445,7 @@
         const res = await fetch(`/reservations/${id}`);
         box.style.display = 'block';
         if (!res.ok) {
-            box.innerHTML = `<span style="color:#c82333;">Không tìm thấy phiếu đặt mượn #${esc(id)}</span>`;
+            box.innerHTML = `<span style="color:#d6304c;">Không tìm thấy phiếu đặt mượn #${esc(id)}</span>`;
             return;
         }
         const r = await res.json();
@@ -484,7 +486,7 @@
         const tbody = document.getElementById('resTableBody');
 
         if (list.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6e655c;">Chưa có phiếu đặt mượn nào.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#7d6871;">Chưa có phiếu đặt mượn nào.</td></tr>';
             return;
         }
 
@@ -504,7 +506,7 @@
             return `
                 <tr>
                     <td><b>#${r.id}</b></td>
-                    <td><b>${esc(r.bookTitle)}</b><br><span style="color:#6e655c">(ID: ${r.bookId})</span></td>
+                    <td><b>${esc(r.bookTitle)}</b><br><span style="color:#7d6871">(ID: ${r.bookId})</span></td>
                     <td>${timeHtml}</td>
                     <td><span class="badge ${esc(r.status)}">${esc(r.status)}</span></td>
                     <td>${esc(r.message)}</td>
