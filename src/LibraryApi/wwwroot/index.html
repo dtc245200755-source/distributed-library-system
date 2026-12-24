@@ -31,7 +31,6 @@
             position: relative;
         }
 
-        /* Góc trang trí emote cute mờ nhẹ ở nền */
         .bg-doodle-left, .bg-doodle-right {
             position: fixed;
             font-size: 46px;
@@ -175,7 +174,7 @@
 
         button {
             border: none;
-            padding: 7px 14px;
+            padding: 7px 13px;
             border-radius: 10px;
             cursor: pointer;
             font-size: 13px;
@@ -194,8 +193,8 @@
 
         .books-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
         }
 
         .book-item {
@@ -206,35 +205,36 @@
             border-radius: 12px;
             background: #fff9fb;
             transition: box-shadow 0.2s ease, transform 0.15s ease;
+            align-items: center;
         }
 
         .book-item:hover {
-            box-shadow: 0 6px 16px rgba(226, 109, 151, 0.16);
+            box-shadow: 0 6px 18px rgba(226, 109, 151, 0.18);
             transform: translateY(-2px);
         }
 
-        .book-spine {
-            width: 58px;
-            min-width: 58px;
-            height: 84px;
-            border-radius: 6px 10px 10px 6px;
-            background: linear-gradient(160deg, #f594b7 0%, #d85c8a 100%);
-            border-left: 5px solid #ffe3ee;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            font-weight: 700;
-            font-size: 14px;
-            box-shadow: 2px 3px 8px rgba(216, 92, 138, 0.22);
+        /* Khung ảnh bìa 3D từng quyển sách */
+        .book-cover-wrap {
+            position: relative;
+            width: 76px;
+            min-width: 76px;
+            height: 106px;
+            border-radius: 4px 10px 10px 4px;
+            overflow: hidden;
+            box-shadow: 3px 4px 10px rgba(80, 40, 60, 0.20);
+            border-bottom: 4px solid #fff7fa;
+            border-right: 3px solid #f6e7ee;
         }
 
-        .book-spine.empty {
-            background: linear-gradient(160deg, #bfb0b7 0%, #9b8b93 100%);
-            border-left-color: #ece4e8;
-            box-shadow: none;
+        .book-cover-wrap.out-of-stock {
+            filter: grayscale(65%);
+            opacity: 0.82;
+        }
+
+        .book-cover-wrap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         .book-info {
@@ -242,6 +242,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-height: 102px;
         }
 
         .book-title {
@@ -249,13 +250,14 @@
             font-size: 14.5px;
             color: #8f2d56;
             margin-bottom: 4px;
+            line-height: 1.3;
         }
 
         .book-meta {
             font-size: 13px;
             color: var(--text-muted);
             margin-bottom: 8px;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .stock-ok { color: #1f8a5b; font-weight: 700; }
@@ -313,26 +315,19 @@
 <header class="library-header">
     <div class="header-inner">
         <div class="brand">
-            <!-- Icon chú mèo Hello Kitty dễ thương bằng SVG thuần (chạy offline 100%) -->
             <div class="brand-crest" title="Hello Kitty Library">
                 <svg width="42" height="38" viewBox="0 0 64 58" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Tai mèo -->
                     <polygon points="10,22 14,5 26,15" fill="#ffffff" stroke="#3d2c33" stroke-width="2.5" stroke-linejoin="round"/>
                     <polygon points="54,22 50,5 38,15" fill="#ffffff" stroke="#3d2c33" stroke-width="2.5" stroke-linejoin="round"/>
-                    <!-- Đầu mèo -->
                     <ellipse cx="32" cy="34" rx="24" ry="19" fill="#ffffff" stroke="#3d2c33" stroke-width="2.5"/>
-                    <!-- Nơ hồng đặc trưng -->
                     <ellipse cx="43" cy="14" rx="6" ry="4.5" transform="rotate(20 43 14)" fill="#ff5c93" stroke="#3d2c33" stroke-width="1.8"/>
                     <ellipse cx="52" cy="18" rx="6" ry="4.5" transform="rotate(20 52 18)" fill="#ff5c93" stroke="#3d2c33" stroke-width="1.8"/>
                     <circle cx="47.5" cy="16" r="3.2" fill="#ff85b3" stroke="#3d2c33" stroke-width="1.8"/>
-                    <!-- Mắt & Mũi vàng -->
                     <ellipse cx="22" cy="34" rx="2.2" ry="3" fill="#3d2c33"/>
                     <ellipse cx="42" cy="34" rx="2.2" ry="3" fill="#3d2c33"/>
                     <ellipse cx="32" cy="39" rx="3" ry="2" fill="#ffcc33" stroke="#3d2c33" stroke-width="1.3"/>
-                    <!-- Má hồng -->
                     <ellipse cx="17" cy="39" rx="3.2" ry="1.8" fill="#ffb6ce"/>
                     <ellipse cx="47" cy="39" rx="3.2" ry="1.8" fill="#ffb6ce"/>
-                    <!-- Râu mèo -->
                     <line x1="5" y1="31" x2="14" y2="33" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
                     <line x1="4" y1="36" x2="14" y2="36" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
                     <line x1="5" y1="41" x2="14" y2="39" stroke="#3d2c33" stroke-width="1.8" stroke-linecap="round"/>
@@ -424,6 +419,117 @@
         }[s]));
     }
 
+    // Ảnh bìa minh họa riêng cho từng quyển sách theo 12 môn/chủ đề
+    const BOOK_COVERS = {
+        1: {
+            c1: '#8e44ad', c2: '#e87aa4', tag: 'C# .NET 10',
+            art: `<circle cx="42" cy="48" r="18" fill="rgba(255,255,255,0.2)"/>
+                  <text x="42" y="53" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">{ C# }</text>`
+        },
+        2: {
+            c1: '#2980b9', c2: '#f48fb1', tag: 'DISTRIBUTED',
+            art: `<line x1="25" y1="38" x2="58" y2="38" stroke="#fff" stroke-width="2"/>
+                  <line x1="25" y1="38" x2="42" y2="62" stroke="#fff" stroke-width="2"/>
+                  <line x1="58" y1="38" x2="42" y2="62" stroke="#fff" stroke-width="2"/>
+                  <circle cx="25" cy="38" r="6" fill="#ffd6e5"/>
+                  <circle cx="58" cy="38" r="6" fill="#ffd6e5"/>
+                  <circle cx="42" cy="62" r="6" fill="#fff"/>`
+        },
+        3: {
+            c1: '#e67e22', c2: '#f06292', tag: 'RABBITMQ',
+            art: `<rect x="20" y="38" width="12" height="22" rx="3" fill="#fff" opacity="0.9"/>
+                  <rect x="36" y="38" width="12" height="22" rx="3" fill="#ffd6e5"/>
+                  <rect x="52" y="38" width="12" height="22" rx="3" fill="#fff" opacity="0.7"/>`
+        },
+        4: {
+            c1: '#16a085', c2: '#81c784', tag: 'CLEAN CODE',
+            art: `<text x="42" y="53" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">&lt;/&gt;</text>
+                  <circle cx="58" cy="32" r="3" fill="#ffe082"/>`
+        },
+        5: {
+            c1: '#6c5ce7', c2: '#a29bfe', tag: 'ARCH',
+            art: `<rect x="22" y="32" width="40" height="8" rx="3" fill="#fff"/>
+                  <rect x="22" y="44" width="40" height="8" rx="3" fill="#ffd6e5"/>
+                  <rect x="22" y="56" width="40" height="8" rx="3" fill="#fff" opacity="0.8"/>`
+        },
+        6: {
+            c1: '#00b894', c2: '#55efc4', tag: 'DSA TREE',
+            art: `<line x1="42" y1="34" x2="27" y2="54" stroke="#fff" stroke-width="2"/>
+                  <line x1="42" y1="34" x2="57" y2="54" stroke="#fff" stroke-width="2"/>
+                  <circle cx="42" cy="34" r="6" fill="#fff"/>
+                  <circle cx="27" cy="54" r="5" fill="#ffd6e5"/>
+                  <circle cx="57" cy="54" r="5" fill="#ffd6e5"/>`
+        },
+        7: {
+            c1: '#d85c8a', c2: '#ff8a80', tag: 'NoSQL DB',
+            art: `<ellipse cx="42" cy="36" rx="16" ry="6" fill="#fff"/>
+                  <path d="M26 36 v18 c0 4 32 4 32 0 v-18" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.8"/>
+                  <path d="M26 45 c0 4 32 4 32 0" fill="none" stroke="#fff" stroke-width="1.6"/>`
+        },
+        8: {
+            c1: '#0984e3', c2: '#74b9ff', tag: 'DOCKER K8S',
+            art: `<rect x="24" y="44" width="11" height="10" rx="2" fill="#fff"/>
+                  <rect x="37" y="44" width="11" height="10" rx="2" fill="#ffd6e5"/>
+                  <rect x="50" y="44" width="11" height="10" rx="2" fill="#fff"/>
+                  <rect x="30" y="32" width="11" height="10" rx="2" fill="#fff" opacity="0.9"/>
+                  <rect x="43" y="32" width="11" height="10" rx="2" fill="#ffd6e5"/>`
+        },
+        9: {
+            c1: '#ad1457', c2: '#ba68c8', tag: 'AI & ML',
+            art: `<circle cx="25" cy="40" r="4" fill="#fff"/><circle cx="25" cy="56" r="4" fill="#fff"/>
+                  <circle cx="42" cy="48" r="5" fill="#ffe082"/>
+                  <circle cx="59" cy="40" r="4" fill="#fff"/><circle cx="59" cy="56" r="4" fill="#fff"/>
+                  <line x1="25" y1="40" x2="42" y2="48" stroke="#fff" stroke-width="1.5"/>
+                  <line x1="25" y1="56" x2="42" y2="48" stroke="#fff" stroke-width="1.5"/>
+                  <line x1="42" y1="48" x2="59" y2="40" stroke="#fff" stroke-width="1.5"/>
+                  <line x1="42" y1="48" x2="59" y2="56" stroke="#fff" stroke-width="1.5"/>`
+        },
+        10: {
+            c1: '#455a64', c2: '#ec6f9b', tag: 'SECURITY',
+            art: `<path d="M42 29 L56 35 V47 C56 57 42 64 42 64 C42 64 28 57 28 47 V35 Z" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="2"/>
+                  <circle cx="42" cy="46" r="3.5" fill="#fff"/>`
+        },
+        11: {
+            c1: '#f78fb3', c2: '#f8a5c2', tag: 'KỸ NĂNG',
+            art: `<circle cx="42" cy="44" r="11" fill="#ffeaa7"/>
+                  <path d="M22 60 Q42 50 62 60" stroke="#fff" stroke-width="2.5" fill="none"/>`
+        },
+        12: {
+            c1: '#e84393', c2: '#fd79a8', tag: 'TÂM LÝ',
+            art: `<path d="M42 60 C42 60 24 49 24 38 C24 32 29 29 34 31 C38 32 42 36 42 36 C42 36 46 32 50 31 C55 29 60 32 60 38 C60 49 42 60 42 60 Z" fill="#fff" opacity="0.92"/>`
+        }
+    };
+
+    function renderBookCoverSvg(book) {
+        const cfg = BOOK_COVERS[book.id] || {
+            c1: '#e26d97', c2: '#f48fb1', tag: `BOOK #${book.id}`,
+            art: `<circle cx="42" cy="48" r="14" fill="rgba(255,255,255,0.25)"/>`
+        };
+        const soldOutBanner = book.availableCopies === 0
+            ? `<rect x="12" y="42" width="58" height="16" rx="3" fill="#d6304c"/>
+               <text x="41" y="53" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="bold">HẾT BẢN</text>`
+            : '';
+
+        return `
+            <svg viewBox="0 0 76 106" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="cov-${book.id}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${cfg.c1}"/>
+                        <stop offset="100%" stop-color="${cfg.c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="76" height="106" fill="url(#cov-${book.id})"/>
+                <rect x="0" y="0" width="9" height="106" fill="rgba(0,0,0,0.18)"/>
+                <rect x="10" y="0" width="2" height="106" fill="rgba(255,255,255,0.28)"/>
+                <rect x="16" y="10" width="52" height="14" rx="4" fill="rgba(255,255,255,0.25)"/>
+                <text x="42" y="20" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold">${esc(cfg.tag)}</text>
+                ${cfg.art}
+                ${soldOutBanner}
+                <text x="42" y="84" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="8" font-weight="bold">MÃ #${book.id}</text>
+                <rect x="16" y="90" width="52" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+            </svg>`;
+    }
+
     function onReaderSelect() {
         document.getElementById('userIdInput').value = document.getElementById('userSelect').value;
         loadUserReservations();
@@ -450,9 +556,8 @@
 
         grid.innerHTML = books.map(b => `
             <div class="book-item">
-                <div class="book-spine ${b.availableCopies === 0 ? 'empty' : ''}">
-                    <span style="font-size:13px;">${b.availableCopies > 0 ? '🎀' : '🐱'}</span>
-                    <span>#${b.id}</span>
+                <div class="book-cover-wrap ${b.availableCopies === 0 ? 'out-of-stock' : ''}">
+                    ${renderBookCoverSvg(b)}
                 </div>
                 <div class="book-info">
                     <div>
